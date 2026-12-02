@@ -27,7 +27,7 @@ const WEDDING = {
     deadline: "",              // shown on the form, YYYY-MM-DD ("" to hide) — TBC
     whatsapp: "",              // e.g. "919876543210" (country code, no +). Blank = guest picks the contact — TBC
     email: "",                 // optional fallback e-mail address
-    endpoint: ""               // optional: Google Apps Script / Formspree URL that collects responses
+    endpoint: "https://script.google.com/macros/s/AKfycbxX0kbJm74r5gRMSVyimoe8YmmFwUesX9feAyTmorc3x-Kbg_IzXxsQJ4ixQOoBkHqq/exec"               // optional: Google Apps Script / Formspree URL that collects responses
   },
 
   /* Timeline. `day` = days before (-) or on (0) the wedding date.
