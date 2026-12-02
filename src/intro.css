@@ -5,13 +5,12 @@
    Every start time below (animation-delay) is in seconds on one shared clock; the JS cues in Gate.jsx use the same numbers.
    ========================================================= */
 #gate{--ease2:cubic-bezier(.2,.8,.2,1)}
-#gate .scene{position:absolute;inset:0;z-index:1;overflow:hidden;transform-origin:50% 45%;will-change:transform,opacity;
-  transition:transform 1.8s cubic-bezier(.45,0,.2,1),opacity 1.2s ease .5s}
+#gate .scene{position:absolute;inset:0;z-index:1;overflow:hidden;transform-origin:50% 45%}
 
 /* ---------- the hall ---------- */
 .room{position:absolute;inset:0;background:
   radial-gradient(60% 46% at 50% 50%,rgba(242,176,80,.16),transparent 70%),
-  radial-gradient(75% 65% at 50% 50%,#661621 0%,#440c13 46%,#200408 100%);animation:fadeIn 1.6s ease both}
+  radial-gradient(75% 65% at 50% 50%,#661621 0%,#440c13 46%,#200408 100%)}
 .room::before{content:"";position:absolute;inset:0;opacity:.07;
   background-image:radial-gradient(circle,#ecc56f 1px,transparent 1.5px);background-size:26px 26px;
   -webkit-mask:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%);mask:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%)}
@@ -21,27 +20,28 @@
 .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--th,150px) + 1.4svh)}
 
 /* ---------- the blessing ---------- */
-.bless{position:relative;z-index:5;display:flex;justify-content:center;align-items:flex-start;gap:0 clamp(14px,3.4vw,40px);padding:0 10px;
-  font-size:clamp(15px,4.5vw,34px);transition:opacity .6s ease}
-.bless p{display:flex;flex-direction:column;align-items:center;gap:3px;margin:0;opacity:0;transform:translateY(14px);will-change:transform,opacity;
+.bless{--gap:clamp(18px,4.6vw,44px);position:relative;z-index:5;display:flex;justify-content:center;align-items:flex-start;flex-wrap:nowrap;gap:0 var(--gap);
+  width:100%;padding:0 12px;margin-top:clamp(4px,1svh,12px);font-size:clamp(12px,3.7vw,30px);transition:opacity .4s ease}
+.bless p{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;margin:0;opacity:0;transform:translateY(14px);will-change:transform,opacity;
   animation:wordIn 1.5s cubic-bezier(.22,.8,.24,1) calc(4.7s + var(--i)*.6s) both}
-.bless p+p::before{content:"✦";position:absolute;margin-left:calc(clamp(14px,3.4vw,40px)*-.62);margin-top:.28em;font-size:.45em;color:var(--saffron);opacity:.85}
+.bless p+p::before{content:"✦";position:absolute;left:calc(var(--gap) / -2);top:.62em;transform:translateX(-50%);font-size:.45em;line-height:1;color:var(--saffron);opacity:.85}
 .bless .te{font-weight:600;line-height:1.45;white-space:nowrap;
   background:linear-gradient(100deg,#c88a2a 0%,#fff2c9 40%,#ecc56f 52%,#c88a2a 100%);background-size:260% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;
   animation:shine 2.6s ease-in-out calc(4.9s + var(--i)*.6s) both}
-.bless small{font-size:max(8.5px,.36em);letter-spacing:.3em;text-transform:uppercase;color:rgba(236,197,111,.72);font-weight:600;padding-left:.3em}
+.bless small{font-size:max(8px,.36em);letter-spacing:.24em;text-transform:uppercase;color:rgba(236,197,111,.72);font-weight:600;padding-left:.24em;white-space:nowrap}
 @keyframes wordIn{to{opacity:1;transform:none}}
 @keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
 
 /* ---------- the lotus (muggu) ---------- */
-.lotus{will-change:transform;position:relative;z-index:2;flex:1;min-height:0;width:100%;display:grid;place-items:center;margin-top:.6svh;
+.lotus{position:relative;z-index:2;flex:1;min-height:0;width:100%;display:grid;place-items:center;margin-top:clamp(10px,2svh,22px);container-type:size;
   transform:translate3d(var(--mx,0px),var(--my,0px),0);transition:transform .8s var(--ease2)}
-.zoom{height:100%;aspect-ratio:1;max-width:min(100%,100svh);display:grid;place-items:center}
-.zoom{will-change:transform}
-#gate.exit .zoom{transform:scale(3);transition:transform 1.8s cubic-bezier(.55,0,.25,1)}
-.cam{position:relative;width:100%;height:100%;will-change:transform;animation:camPull 4s cubic-bezier(.4,0,.2,1) 1.1s both}
-@keyframes camPull{from{transform:scale(3)}to{transform:scale(1)}}
+/* a square, centred, with 14px of air on each side (container units; the vw line is the fallback) */
+.zoom{width:min(calc(100vw - 28px),100%);aspect-ratio:1;display:grid;place-items:center}
+@supports (width:1cqw){.zoom{width:min(calc(100cqw - 28px),100cqh)}}
+#gate.exit .zoom{transform:scale(1.16);transition:transform 1.5s cubic-bezier(.4,0,.2,1)}
+.cam{position:relative;width:100%;height:100%;animation:camPull 3.6s cubic-bezier(.3,0,.15,1) 1.1s both}
+@keyframes camPull{from{transform:scale(1.5)}to{transform:scale(1)}}
 .muggu{position:relative;width:100%;height:100%;overflow:visible;display:block}
 .rays{position:absolute;inset:-34%;border-radius:50%;pointer-events:none;
   background:repeating-conic-gradient(from 0deg,rgba(255,206,120,.15) 0 2.4deg,transparent 2.4deg 10deg);
@@ -74,10 +74,10 @@
 
 /* Lord Ganesha: first as a line drawing, then the idol blooms inside its gold medallion */
 .sketch,.deity,.chakra{position:absolute;left:50%;top:50%;translate:-50% -50%;pointer-events:none;display:block}
-.sketch{height:25%;width:auto;
+.sketch{height:40%;width:auto;
   animation:wipe 1.3s cubic-bezier(.5,0,.2,1) .35s both,sketchOut .9s ease 1.75s forwards}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0);opacity:1}}
-@keyframes sketchOut{to{opacity:0;transform:scale(1.12)}}
+@keyframes sketchOut{to{opacity:0;transform:scale(1.08)}}
 .deity{width:46.7%;aspect-ratio:1;will-change:transform,opacity}
 .deity img{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 0 40px 6px rgba(255,170,60,.28),0 12px 40px rgba(0,0,0,.5);
   opacity:0;transform:scale(.55);animation:deityIn 1.7s cubic-bezier(.2,.9,.25,1) 1.65s forwards}
@@ -88,23 +88,23 @@
 @keyframes chIn{to{opacity:1}}
 @keyframes spinL{to{transform:rotate(-360deg)}}
 .spark{transform:scale(0);opacity:0;animation:sparkle 1.2s cubic-bezier(.2,.8,.2,1) 1.7s both}
-@keyframes sparkle{0%{transform:scale(0) rotate(-30deg);opacity:0}35%{transform:scale(1.2) rotate(0);opacity:1}100%{transform:scale(.2) rotate(20deg);opacity:0}}
+@keyframes sparkle{0%{transform:scale(0) rotate(-30deg);opacity:0}35%{transform:scale(.62) rotate(0);opacity:.9}100%{transform:scale(.15) rotate(20deg);opacity:0}}
 .shock{transform-box:fill-box;transform-origin:center;animation:shock 1.3s ease-out 1.7s both}
-@keyframes shock{from{transform:scale(.4);opacity:.9}to{transform:scale(4.6);opacity:0}}
+@keyframes shock{from{transform:scale(.4);opacity:.7}to{transform:scale(3.6);opacity:0}}
 
 /* ---------- mamidi toranam ---------- */
 .toran-wrap{position:absolute;left:0;right:0;top:0;z-index:4;pointer-events:none;will-change:transform;
   transform:translateY(-110%);animation:toranDrop 1.6s cubic-bezier(.3,.7,.3,1) 3.05s forwards}
 .toran-wrap svg{display:block;width:100%;height:100%;overflow:visible}
 @keyframes toranDrop{0%{transform:translateY(-110%)}60%{transform:translateY(2.5%)}80%{transform:translateY(-.8%)}100%{transform:none}}
-#gate.exit .toran-wrap{animation:toranUp .9s cubic-bezier(.6,0,.9,.4) forwards}
+#gate.exit .toran-wrap{animation:toranUp .8s cubic-bezier(.5,0,.8,.4) forwards}
 @keyframes toranUp{from{transform:none}to{transform:translateY(-110%)}}
 .sw{transform-box:fill-box;transform-origin:50% 0;animation:swing 3.4s ease-in-out infinite alternate;animation-delay:calc(var(--d)*1s)}
 .sw.big{animation-duration:4.2s}
 @keyframes swing{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
 
 /* ---------- the couple's names ---------- */
-.names{position:relative;z-index:5;text-align:center;padding:0 16px max(4.4svh,26px);transition:opacity .6s ease}
+.names{position:relative;z-index:5;text-align:center;padding:0 16px calc(66px + env(safe-area-inset-bottom,0px));transition:opacity .4s ease}
 .nm{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 .3em}
 .sc{font-family:"Pinyon Script",cursive;font-size:clamp(34px,10.4vw,78px);line-height:1.18;
   background:linear-gradient(180deg,#fff2c9 0%,var(--gold) 50%,#c88a2a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em}
@@ -120,7 +120,7 @@
 
 /* ---------- skip ---------- */
 .skip:focus-visible{outline:2px dashed var(--gold);outline-offset:4px}
-.skip{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;z-index:9;padding:8px 14px;border-radius:99px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+.skip{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;z-index:9;padding:8px 14px;border-radius:99px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
   color:rgba(251,241,220,.85);background:rgba(47,8,14,.6);border:1px solid rgba(236,197,111,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   animation:fadeIn .6s ease 1s both}
 .skip:hover{color:var(--gold)}
@@ -129,10 +129,10 @@
 /* ---------- finale: we travel through the lotus into the invitation ---------- */
 .flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#fff6d0 0%,#ffcf7a 28%,rgba(255,170,60,0) 62%)}
 #gate.exit{background:transparent;pointer-events:none}
-#gate.exit .scene{transform:scale(1.35);opacity:0}
+#gate.exit .scene{transform:scale(1.06);opacity:0;transition:transform 1.3s cubic-bezier(.4,0,.2,1),opacity 1s ease .3s}
 #gate.exit .bless,#gate.exit .names{opacity:0}
-#gate.exit .flash{animation:flashOut 1.7s ease-out forwards}
-@keyframes flashOut{0%{opacity:0}22%{opacity:.95}100%{opacity:0}}
+#gate.exit .flash{animation:flashOut 1.2s ease-out forwards}
+@keyframes flashOut{0%{opacity:0}30%{opacity:.5}100%{opacity:0}}
 
 @media (prefers-reduced-motion:reduce){
   .sw,.chakra,.halo,.rays,.lines{animation:none}
@@ -140,7 +140,7 @@
 
 /* ---------- tap-to-open screen (starts the music + the opening together) ---------- */
 #start{position:fixed;inset:0;z-index:300;display:grid;place-items:center;text-align:center;color:#faecd6;overflow:hidden;
-  transition:opacity .7s ease,visibility .7s}
+  transition:opacity .6s ease,visibility .6s}
 #start.go{opacity:0;visibility:hidden;pointer-events:none}
 .st-room{position:absolute;inset:0;background:
   radial-gradient(60% 46% at 50% 50%,rgba(242,176,80,.16),transparent 70%),

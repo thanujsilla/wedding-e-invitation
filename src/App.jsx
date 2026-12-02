@@ -21,6 +21,7 @@ import Venue from './components/Venue'
 export default function App() {
   const [started, setStarted] = useState(false)
   const [startGone, setStartGone] = useState(false)
+  const [gateOn, setGateOn] = useState(false)
   const [opened, setOpened] = useState(false)
   const [musicOn, setMusicOn] = useState(false)
   const [active, setActive] = useState('')
@@ -36,7 +37,10 @@ export default function App() {
   // The tap on the start screen is the browser-approved gesture: music and intro begin together.
   const start = async () => {
     setStarted(true)
-    setTimeout(() => setStartGone(true), 900) // let the tap-to-open screen fade out smoothly
+    // The opening scene mounts while the tap-to-open screen is still fading, and both share the
+    // same background, so the hand-over is a clean cross-fade (no dark flash, no half-drawn first frame).
+    setTimeout(() => setGateOn(true), 420)
+    setTimeout(() => setStartGone(true), 800)
     setMusicOn(await music.current?.setOn(true))
   }
 
@@ -72,7 +76,7 @@ export default function App() {
       <div className="progress" aria-hidden="true"><i ref={bar} /></div>
 
       {!startGone && <Start go={started} onStart={start} />}
-      {started && <Gate onOpened={onOpened} sfx={sfx} />}
+      {gateOn && <Gate onOpened={onOpened} sfx={sfx} />}
       <MusicButton on={musicOn} onToggle={toggleMusic} />
       <Dock active={active} />
 

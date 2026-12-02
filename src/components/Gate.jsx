@@ -12,7 +12,7 @@ import Toranam from './Toranam'
     4.7 s  the traditional blessing: శ్రీరస్తు · శుభమస్తు · అవిఘ్నమస్తు
     5.3 s  talambralu — glowing rice and marigold petals rain down
     6.4 s  the couple's names appear
-    8.6 s  we travel through the lotus into the invitation                              */
+    8.6 s  the scene dissolves into the invitation (cross-fade, no blank gap)            */
 
 const CUES = [
   [0.35, 'ignite'], [1.7, 'bell'], [1.75, 'chime'], [1.5, 'draw'], [3.05, 'shankh'], [4.7, 'bell'], [5.3, 'bell'], [5.9, 'bell'],
@@ -58,8 +58,9 @@ export default function Gate({ onOpened, sfx }) {
     cb.current.sfx('whoosh')
     setStage('exit')
     timers.current.push(
-      setTimeout(() => cb.current.onOpened(), 900),
-      setTimeout(() => setStage('gone'), 2000),
+      // the invitation starts revealing while the scene is still dissolving, so there is never an empty screen in between
+      setTimeout(() => cb.current.onOpened(), 350),
+      setTimeout(() => setStage('gone'), 1600),
     )
   }, [])
 
@@ -94,7 +95,7 @@ export default function Gate({ onOpened, sfx }) {
   // a whisper of parallax
   const onMove = (e) => {
     const g = gateEl.current
-    if (!g || stage !== 'play') return
+    if (!g || stage !== 'play' || e.pointerType !== 'mouse') return // touch drags must not nudge the scene
     g.style.setProperty('--mx', `${((e.clientX / innerWidth) - 0.5) * 14}px`)
     g.style.setProperty('--my', `${((e.clientY / innerHeight) - 0.5) * 10}px`)
   }
