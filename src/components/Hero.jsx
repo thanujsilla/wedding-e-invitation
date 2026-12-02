@@ -11,6 +11,7 @@ export default function Hero() {
 
   // scroll parallax for the mandala
   useScrollTick(() => {
+    if (!matchMedia('(pointer:fine)').matches) return
     const y = scrollY
     if (y < innerHeight * 1.4) ref.current?.style.setProperty('--py', (y * 0.22).toFixed(1) + 'px')
   })

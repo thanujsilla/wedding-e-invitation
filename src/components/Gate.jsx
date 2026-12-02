@@ -45,15 +45,23 @@ export default function Gate({ onOpened, sfx }) {
     return () => ro.disconnect()
   }, [])
 
+  // keep the latest callbacks in a ref so `enter` never changes (a changing `enter` re-ran the intro
+  // timers on every page update, which left the opening screen mounted and animating behind the invitation)
+  const cb = useRef({ onOpened, sfx })
+  useEffect(() => { cb.current = { onOpened, sfx } })
+  const entered = useRef(false)
+
   const enter = useCallback(() => {
-    setStage((s) => {
-      if (s !== 'play') return s
-      timers.current.forEach(clearTimeout); timers.current = []
-      sfx('whoosh')
-      timers.current.push(setTimeout(onOpened, 900), setTimeout(() => setStage('gone'), 2000))
-      return 'exit'
-    })
-  }, [onOpened, sfx])
+    if (entered.current) return
+    entered.current = true
+    timers.current.forEach(clearTimeout); timers.current = []
+    cb.current.sfx('whoosh')
+    setStage('exit')
+    timers.current.push(
+      setTimeout(() => cb.current.onOpened(), 900),
+      setTimeout(() => setStage('gone'), 2000),
+    )
+  }, [])
 
   // particles: embers from the rings, then the rice shower
   useEffect(() => {
@@ -74,14 +82,14 @@ export default function Gate({ onOpened, sfx }) {
     const fx = rain.current
     const at = (t, fn) => timers.current.push(setTimeout(fn, t * 1000))
     CUES.forEach(([t, id]) => at(t, () => {
-      sfx(id)
+      cb.current.sfx(id)
       if (id === 'grains') fx?.set('rain', true)
     }))
     at(0.8, () => fx?.set('embers', true))
     at(4.6, () => fx?.set('embers', false))
     at(ENTER_AT, enter)
     return () => { timers.current.forEach(clearTimeout); timers.current = [] }
-  }, [enter, sfx])
+  }, [enter])
 
   // a whisper of parallax
   const onMove = (e) => {

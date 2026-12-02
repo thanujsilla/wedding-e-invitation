@@ -20,6 +20,7 @@ import Venue from './components/Venue'
 
 export default function App() {
   const [started, setStarted] = useState(false)
+  const [startGone, setStartGone] = useState(false)
   const [opened, setOpened] = useState(false)
   const [musicOn, setMusicOn] = useState(false)
   const [active, setActive] = useState('')
@@ -35,6 +36,7 @@ export default function App() {
   // The tap on the start screen is the browser-approved gesture: music and intro begin together.
   const start = async () => {
     setStarted(true)
+    setTimeout(() => setStartGone(true), 900) // let the tap-to-open screen fade out smoothly
     setMusicOn(await music.current?.setOn(true))
   }
 
@@ -56,6 +58,7 @@ export default function App() {
     setActive(cur)
   })
 
+  const onOpened = useCallback(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); setOpened(true) }, [])
   const sfx = useCallback((name) => music.current?.sfx(name), [])
   const toggleMusic = async () => setMusicOn(await music.current?.setOn(!musicOn))
   const celebrate = () => [0.25, 0.5, 0.75].forEach((f, i) =>
@@ -68,8 +71,8 @@ export default function App() {
       <Glow />
       <div className="progress" aria-hidden="true"><i ref={bar} /></div>
 
-      {!started && <Start onStart={start} />}
-      {started && <Gate onOpened={() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); setOpened(true) }} sfx={sfx} />}
+      {!startGone && <Start go={started} onStart={start} />}
+      {started && <Gate onOpened={onOpened} sfx={sfx} />}
       <MusicButton on={musicOn} onToggle={toggleMusic} />
       <Dock active={active} />
 
