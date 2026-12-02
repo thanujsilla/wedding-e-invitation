@@ -13,11 +13,13 @@ import Invite from './components/Invite'
 import Marquee from './components/Marquee'
 import MusicButton from './components/MusicButton'
 import Particles from './components/Particles'
+import Start from './components/Start'
 import Rsvp from './components/Rsvp'
 import Timeline from './components/Timeline'
 import Venue from './components/Venue'
 
 export default function App() {
+  const [started, setStarted] = useState(false)
   const [opened, setOpened] = useState(false)
   const [musicOn, setMusicOn] = useState(false)
   const [active, setActive] = useState('')
@@ -26,20 +28,15 @@ export default function App() {
   const bar = useRef(null)
 
   useEffect(() => {
-    const m = music.current = createMusic()
-    // Start the song as soon as the browser allows it: try straight away, otherwise on the
-    // guest's first tap / key press (ignoring taps on the Music button itself).
-    let done = false
-    const go = async (e) => {
-      if (done || e?.target?.closest?.('.music')) return
-      if (await m.setOn(true)) { done = true; setMusicOn(true); off() }
-    }
-    const evs = ['pointerdown', 'touchend', 'keydown']
-    const off = () => evs.forEach((t) => removeEventListener(t, go, true))
-    evs.forEach((t) => addEventListener(t, go, true))
-    go()
-    return () => { off(); m.destroy() }
+    music.current = createMusic()
+    return () => music.current?.destroy()
   }, [])
+
+  // The tap on the start screen is the browser-approved gesture: music and intro begin together.
+  const start = async () => {
+    setStarted(true)
+    setMusicOn(await music.current?.setOn(true))
+  }
 
   // body classes drive the intro choreography in index.css
   useEffect(() => {
@@ -71,7 +68,8 @@ export default function App() {
       <Glow />
       <div className="progress" aria-hidden="true"><i ref={bar} /></div>
 
-      <Gate onOpened={() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); setOpened(true) }} sfx={sfx} />
+      {!started && <Start onStart={start} />}
+      {started && <Gate onOpened={() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); setOpened(true) }} sfx={sfx} />}
       <MusicButton on={musicOn} onToggle={toggleMusic} />
       <Dock active={active} />
 

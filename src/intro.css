@@ -137,3 +137,25 @@
 @media (prefers-reduced-motion:reduce){
   .sw,.chakra,.halo,.rays,.lines{animation:none}
 }
+
+/* ---------- tap-to-open screen (starts the music + the opening together) ---------- */
+#start{position:fixed;inset:0;z-index:300;display:grid;place-items:center;text-align:center;color:#faecd6;overflow:hidden;
+  transition:opacity .7s ease,visibility .7s}
+#start.go{opacity:0;visibility:hidden;pointer-events:none}
+.st-room{position:absolute;inset:0;background:
+  radial-gradient(60% 46% at 50% 50%,rgba(242,176,80,.16),transparent 70%),
+  radial-gradient(75% 65% at 50% 50%,#661621 0%,#440c13 46%,#200408 100%)}
+.st-body{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,3.2svh,26px);padding:24px}
+.st-kicker{margin:0;font-size:clamp(11px,3vw,14px);letter-spacing:.34em;text-transform:uppercase;color:#ecc56f;animation:stIn 1s ease .1s both}
+.st-names{margin:0;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:clamp(44px,13vw,96px);line-height:1.02;
+  display:flex;flex-direction:column;align-items:center;animation:stIn 1.1s ease .3s both}
+.st-names i{font-size:.5em;color:#ecc56f;line-height:1.1}
+.st-btn{margin-top:clamp(6px,2svh,16px);padding:15px 34px;border-radius:99px;border:1px solid #ecc56f;background:rgba(236,197,111,.1);color:#ecc56f;
+  font:600 13px/1 "Manrope",system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;
+  box-shadow:0 0 0 0 rgba(236,197,111,.5);animation:stIn 1s ease .7s both,stPulse 2.2s ease-in-out 1.7s infinite;transition:background .25s,transform .25s}
+.st-btn:hover{background:rgba(236,197,111,.22);transform:scale(1.04)}
+.st-btn:focus-visible{outline:2px dashed #ecc56f;outline-offset:5px}
+.st-hint{margin:0;font-size:12px;letter-spacing:.12em;color:rgba(250,236,214,.6);animation:stIn 1s ease 1s both}
+@keyframes stIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes stPulse{0%,100%{box-shadow:0 0 0 0 rgba(236,197,111,.45)}60%{box-shadow:0 0 0 16px rgba(236,197,111,0)}}
+@media (prefers-reduced-motion:reduce){.st-kicker,.st-names,.st-btn,.st-hint{animation:none}}

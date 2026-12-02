@@ -36,8 +36,8 @@ export function createMusic() {
       master.gain.cancelScheduledValues(now)
       if (next) {
         try {
-          await ac.resume()
-          await el.play()
+          const playing = el.play() // called straight away so Safari counts it as part of the tap
+          await Promise.all([ac.resume(), playing])
         } catch { on = false; return false }
         on = true
         master.gain.setValueAtTime(master.gain.value, now)
